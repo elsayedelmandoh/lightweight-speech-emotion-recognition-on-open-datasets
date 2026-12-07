@@ -1,47 +1,47 @@
-# lightweight speech emotion recognition on open datasets
+# Lightweight Speech Emotion Recognition on Open Datasets
 
 <figure align="center">
-  <img src="docs/02-results/figures/fig05-cnn1d_training_curves.png" alt="cnn training curves" width="80%">
-  <figcaption>cnn training/validation accuracy and loss over 80 epochs. early stopping triggered at epoch 67</figcaption>
+  <img src="docs/02-results/figures/fig05-cnn1d_training_curves.png" alt="CNN training curves" width="80%">
+  <figcaption>CNN training/validation accuracy and loss over 80 epochs. Early stopping triggered at epoch 67</figcaption>
 </figure>
 
-## table of contents
+## Table of Contents
 
-- [overview](#overview)
-- [key features](#key-features)
-- [project structure](#project-structure)
-- [setup](#setup)
-- [usage](#usage)
-- [testing](#testing)
-- [methodology](#methodology)
-- [team](#team)
-- [contributing](#contributing)
-- [license](#license)
-- [author](#author)
-
-
-## overview
-
-cisc-867 deep learning course project. speech emotion recognition (ser) on ravdess using a lightweight 1d cnn on log-mel-spectrograms, compared against a classical mfcc + svm baseline. optimized for cpu inference and cross-speaker generalization.
-
-- **problem**: classify 6 shared acted emotions (neutral, calm, happy, sad, angry, fearful) from short (~4s) speech clips with a model small enough to run on a cpu laptop.
-- **dataset**: ravdess (ryerson audio-visual database of emotional speech and song). 24 actors, 6 shared emotions (speech + song channels), 1628 train / 264 val / 176 test (speaker-disjoint: actors 1-19 / 20-22 / 23-24). 384 speech files for disgust/surprised dropped for 6-class compatibility.
-- **main model**: 1d cnn on 128-band log-mel-spectrograms, ~150k parameters, < 1 ms/sample cpu latency.
-- **baseline**: mfcc (240-dim: mean/std of mfcc + delta + delta-delta) + gridsearched svm.
-- **comparison axes**: test accuracy, model size, cpu inference latency.
+- [Overview](#overview)
+- [Key features](#key-features)
+- [Project structure](#project-structure)
+- [Setup](#setup)
+- [Usage](#usage)
+- [Testing](#testing)
+- [Methodology](#methodology)
+- [Team](#team)
+- [Contributing](#contributing)
+- [License](#license)
+- [Author](#author)
 
 
-## key features
+## Overview
 
-- **lightweight cnn**: 3 conv1d blocks + adaptive avg pool, ~150k params, fits in <600 kb on disk.
-- **cpu-optimized**: per-sample inference < 1 ms on a modern laptop cpu.
-- **speaker-disjoint split**: actors 1-19 train, 20-22 val, 23-24 test, ensures cross-speaker generalization is measured.
-- **two pipelines in one repo**: classical mfcc + svm baseline and 1d cnn on mel, side-by-side in 08.
-- **reproducible**: fixed splits, seed=42 (via `src/config/config.py` SEED), all hyperparameters in `src/config/config.py`.
-- **augmentation**: optional specaugment (time and frequency masking) for cnn training.
+CISC-867 deep learning course project. Speech emotion recognition (SER) on RAVDESS using a lightweight 1D CNN on log-mel-spectrograms, compared against a classical MFCC + SVM baseline. Optimized for CPU inference and cross-speaker generalization.
+
+- **Problem**: classify 6 shared acted emotions (neutral, calm, happy, sad, angry, fearful) from short (~4s) speech clips with a model small enough to run on a CPU laptop.
+- **Dataset**: RAVDESS (Ryerson Audio-Visual Database of Emotional Speech and Song). 24 actors, 6 shared emotions (speech + song channels), 1628 train / 264 val / 176 test (speaker-disjoint: actors 1-19 / 20-22 / 23-24). 384 speech files for disgust/surprised dropped for 6-class compatibility.
+- **Main model**: 1D CNN on 128-band log-mel-spectrograms, ~150k parameters, < 1 ms/sample CPU latency.
+- **Baseline**: MFCC (240-dim: mean/std of MFCC + delta + delta-delta) + grid-searched SVM.
+- **Comparison axes**: test accuracy, model size, CPU inference latency.
 
 
-## project structure
+## Key features
+
+- **Lightweight CNN**: 3 Conv1D blocks + adaptive avg pool, ~150k params, fits in <600 KB on disk.
+- **CPU-optimized**: per-sample inference < 1 ms on a modern laptop CPU.
+- **Speaker-disjoint split**: actors 1-19 train, 20-22 val, 23-24 test, ensures cross-speaker generalization is measured.
+- **Two pipelines in one repo**: classical MFCC + SVM baseline and 1D CNN on mel, side-by-side in 08.
+- **Reproducible**: fixed splits, seed=42 (via `src/config/config.py` SEED), all hyperparameters in `src/config/config.py`.
+- **Augmentation**: optional SpecAugment (time and frequency masking) for CNN training.
+
+
+## Project structure
 
 ```
 lightweight speech emotion recognition on open datasets/
@@ -139,13 +139,13 @@ lightweight speech emotion recognition on open datasets/
 ```
 
 
-## setup
+## Setup
 
-prerequisites:
+Prerequisites:
 
-- [git](https://git-scm.com/)
-- [anaconda](https://www.anaconda.com/) or miniconda
-- python 3.12
+- [Git](https://git-scm.com/)
+- [Anaconda](https://www.anaconda.com/) or Miniconda
+- Python 3.12
 
 ```bash
 # create and activate environment
@@ -161,9 +161,9 @@ cp .env.example .env
 ```
 
 
-## usage
+## Usage
 
-run notebooks in numerical order (00 -> 08):
+Run notebooks in numerical order (00 -> 08):
 
 ```bash
 jupyter notebook
@@ -180,33 +180,33 @@ or run individual stages:
 # 6. compare models (notebook 08)
 ```
 
-expected outputs after a full run:
+Expected outputs after a full run:
 
 - `data/processed/X_{train,val,test}_mel.npy`   (n, 128, 251)  float32
 - `data/processed/X_{train,val,test}_mfcc.npy`  (n, 240)        float32
-- `data/models/svm_best.pkl`        svm with probability=True
-- `data/models/mfcc_scaler.pkl`     standard scaler for mfcc features
-- `data/models/cnn1d_best.pth`      1d cnn state dict
+- `data/models/svm_best.pkl`        SVM with probability=True
+- `data/models/mfcc_scaler.pkl`     standard scaler for MFCC features
+- `data/models/cnn1d_best.pth`      1D CNN state dict
 - `data/models/cnn1d_meta.json`     train history, val acc, latency stats
 - `data/predictions/comparison_results.json`  side-by-side metrics
 
 
-## testing
+## Testing
 
 ```bash
 pytest
 ```
 
-configured via `pyproject.toml` (testpaths: `tests/`, pythonpath includes `.`).
+Configured via `pyproject.toml` (testpaths: `tests/`, pythonpath includes `.`).
 
 
-## methodology
+## Methodology
 
-**preprocessing**: 16 khz mono audio, 4s clips, log-mel-spectrogram with 128 mel bands and 251 time frames, per-sample zero-mean unit-std normalization for cnn. mfcc with 40 coefficients, plus delta and delta-delta, mean and std pooled (240-dim vector) for svm.
+**Preprocessing**: 16 kHz mono audio, 4s clips, log-mel-spectrogram with 128 mel bands and 251 time frames, per-sample zero-mean unit-std normalization for CNN. MFCC with 40 coefficients, plus delta and delta-delta, mean and std pooled (240-dim vector) for SVM.
 
-**speaker-disjoint split**: actors 1-19 (1628 samples) for training, 20-22 (264) for validation, 23-24 (176) for test. no speaker overlap between splits.
+**Speaker-disjoint split**: actors 1-19 (1628 samples) for training, 20-22 (264) for validation, 23-24 (176) for test. No speaker overlap between splits.
 
-**1d cnn architecture** (lightweight, cpu-friendly):
+**1D CNN architecture** (lightweight, CPU-friendly):
 
 ```
 input (128, 251) log-mel
@@ -217,51 +217,51 @@ input (128, 251) log-mel
   -> linear(128, 6)
 ```
 
-~150k parameters, <600 kb on disk.
+~150k parameters, <600 KB on disk.
 
-**training**: adamw (lr=1e-3, weight_decay=1e-4), onecyclelr (max_lr=3e-3), label smoothing 0.1, specaugment (time mask=30, freq mask=12, n=2), early stopping on val acc with patience 20.
+**Training**: AdamW (lr=1e-3, weight_decay=1e-4), OneCycleLR (max_lr=3e-3), label smoothing 0.1, SpecAugment (time mask=30, freq mask=12, n=2), early stopping on val acc with patience 20.
 
-**svm baseline**: standard scaler on 240-dim mfcc, gridsearched rbf (c in {0.1, 1}), linear (c in {0.1, 1, 10}), and polynomial (degree 2, c in {1, 10}) kernels, `probability=true`.
+**SVM baseline**: standard scaler on 240-dim MFCC, grid-searched RBF (C in {0.1, 1}), linear (C in {0.1, 1, 10}), and polynomial (degree 2, C in {1, 10}) kernels, `probability=true`.
 
 
-## team
+## Team
 
-### members
-- **elsayed elmandoh**
-- **khaled ashoush**
-- **salma essam**
+### Members
+- **Elsayed Elmandoh**
+- **Khaled Ashoush**
+- **Salma Essam**
 
-### code responsibilities (notebooks)
+### Code responsibilities (notebooks)
 
-| notebook | elsayed | khaled | salma |
+| Notebook | Elsayed | Khaled | Salma |
 |----------|---------|--------|-------|
-| 00-preliminary-experiments | primary | primary | primary |
-| 01 data acquisition | -- | primary | -- |
-| 02 eda | -- | primary | primary |
-| 03 preprocessing | -- | primary | primary |
-| 04 feature engineering | -- | primary | primary |
-| 05.1 svm baseline | primary | -- | primary |
-| 05.2 cnn 1d | primary | -- | -- |
-| 06.1 svm evaluation | primary | primary | -- |
-| 06.2 cnn evaluation | primary | -- | primary |
-| 07.1 svm testing | primary | primary | -- |
-| 07.2 cnn testing | primary | -- | primary |
-| 08 comparison | primary | primary | primary |
+| 00-preliminary-experiments | Primary | Primary | Primary |
+| 01 Data acquisition | -- | Primary | -- |
+| 02 EDA | -- | Primary | Primary |
+| 03 Preprocessing | -- | Primary | Primary |
+| 04 Feature engineering | -- | Primary | Primary |
+| 05.1 SVM baseline | Primary | -- | Primary |
+| 05.2 CNN 1D | Primary | -- | -- |
+| 06.1 SVM evaluation | Primary | Primary | -- |
+| 06.2 CNN evaluation | Primary | -- | Primary |
+| 07.1 SVM testing | Primary | Primary | -- |
+| 07.2 CNN testing | Primary | -- | Primary |
+| 08 Comparison | Primary | Primary | Primary |
 
-### report & presentation
+### Report & presentation
 
-| deliverable | contributors |
+| Deliverable | Contributors |
 |-------------|--------------|
-| midterm report | elsayed, salma, khaled |
-| final report | elsayed, salma, khaled |
-| presentation script | elsayed, salma, khaled |
-| presentation slides | salma |
+| Midterm report | Elsayed, Salma, Khaled |
+| Final report | Elsayed, Salma, Khaled |
+| Presentation script | Elsayed, Salma, Khaled |
+| Presentation slides | Salma |
 
-### workflow
+### Workflow
 
-- all three members contribute to the full pipeline, code reviews, pull requests, and discussion are shared
-- reports are joint efforts: all team members contribute to the draft, then we all review and edit
-- presentation script is written collaboratively, salma builds the slides from the agreed script
+- All three members contribute to the full pipeline, code reviews, pull requests, and discussion are shared
+- Reports are joint efforts: all team members contribute to the draft, then we all review and edit
+- Presentation script is written collaboratively, Salma builds the slides from the agreed script
 
 # Future Work
 **[https://github.com/elsayedelmandoh/lightweight-speech-emotion-recognition-on-open-datasets/tree/main/notebooks/09-additional-results](https://github.com/elsayedelmandoh/lightweight-speech-emotion-recognition-on-open-datasets/tree/main/notebooks/09-additional-results)**
@@ -292,32 +292,32 @@ input (128, 251) log-mel
 |-------|-------------|
 | **Wav2Vec2 Base** | Facebook's wav2vec2.0 model leveraging self-supervised pretraining on large speech corpora, adapted for emotion classification |
 
-## contributing
+## Contributing
 
-contributions are welcome. to propose a change:
+Contributions are welcome. To propose a change:
 
-- fork the repository.
-- create a branch for your change.
-- make changes, commit with clear messages.
-- push to your fork and open a pull request.
+- Fork the repository.
+- Create a branch for your change.
+- Make changes, commit with clear messages.
+- Push to your fork and open a pull request.
 
 
-## license
+## License
 
-course project. ravdess is licensed cc by 4.0.
+Course project. RAVDESS is licensed CC BY 4.0.
 
-### citing ravdess
+### Citing RAVDESS
 
-the ravdess dataset is released under a creative commons attribution license. please cite the ravdess if it is used in your work in any form. published academic papers should use the academic paper citation. personal works, such as machine learning projects or blog posts, should provide a url to the zenodo page, though a reference to the plos one paper would also be appreciated.
+The RAVDESS dataset is released under a Creative Commons Attribution license. Please cite the RAVDESS if it is used in your work in any form. Published academic papers should use the academic paper citation. Personal works, such as machine learning projects or blog posts, should provide a URL to the Zenodo page, though a reference to the PLOS ONE paper would also be appreciated.
 
-**academic paper citation**
+**Academic paper citation**
 
-livingstone sr, russo fa (2018) the ryerson audio-visual database of emotional speech and song (ravdess): a dynamic, multimodal set of facial and vocal expressions in north american english. plos one 13(5): e0196391. https://doi.org/10.1371/journal.pone.0196391
+Livingstone SR, Russo FA (2018) The Ryerson Audio-Visual Database of Emotional Speech and Song (RAVDESS): A dynamic, multimodal set of facial and vocal expressions in North American English. PLOS ONE 13(5): e0196391. https://doi.org/10.1371/journal.pone.0196391
 
-**personal use citation**
+**Personal use citation**
 
-include a link to the zenodo page: https://zenodo.org/record/1188976
+Include a link to the Zenodo page: https://zenodo.org/record/1188976
 
 ## Author
 
-elsayed elmandoh - NLP/LLM Engineer - [elsayedelmandoh.github.io](https://elsayedelmandoh.github.io/)
+Elsayed Elmandoh - NLP/LLM Engineer - [elsayedelmandoh.github.io](https://elsayedelmandoh.github.io/)
