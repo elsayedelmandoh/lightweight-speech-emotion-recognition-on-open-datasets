@@ -1,18 +1,9 @@
 # lightweight speech emotion recognition on open datasets
 
-[![github](https://img.shields.io/badge/GitHub-repo-100000?style=for-the-badge&logo=github&logoColor=white)](https://github.com/elsayedelmandoh/lightweight-speech-emotion-recognition-on-open-datasets)
-[![linkedin](https://img.shields.io/badge/elsayed-linkedin-0077b5?style=for-the-badge&logo=linkedin&logocolor=white)](https://www.linkedin.com/in/elsayed-elmandoh)
-[![linkedin](https://img.shields.io/badge/khaled-linkedin-0077b5?style=for-the-badge&logo=linkedin&logocolor=white)](https://www.linkedin.com/in/khaled-ahmed202/)
-[![linkedin](https://img.shields.io/badge/salma-linkedin-0077b5?style=for-the-badge&logo=linkedin&logocolor=white)](https://www.linkedin.com/in/salma-essam-atya/)
-[![linkedin-post](https://img.shields.io/badge/linkedin%20post-0077b5?style=for-the-badge&logo=linkedin&logocolor=white)]()
-[![twitter](https://img.shields.io/badge/x-1da1f2?style=for-the-badge&logo=x&logocolor=white)](https://x.com/aangpy)
-
-
 <figure align="center">
   <img src="docs/02-results/figures/fig05-cnn1d_training_curves.png" alt="cnn training curves" width="80%">
   <figcaption>cnn training/validation accuracy and loss over 80 epochs. early stopping triggered at epoch 67</figcaption>
 </figure>
-
 
 ## table of contents
 
@@ -329,6 +320,4 @@ include a link to the zenodo page: https://zenodo.org/record/1188976
 
 ## Author
 
-developed by
-
-* elsayed elmandoh - nlp/llm engineer - [elsayedelmandoh.github.io](https://elsayedelmandoh.github.io/)
+elsayed elmandoh - AI Engineer - [elsayedelmandoh.github.io](https://elsayedelmandoh.github.io/)
