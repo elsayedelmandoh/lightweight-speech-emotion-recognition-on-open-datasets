@@ -327,11 +327,8 @@ livingstone sr, russo fa (2018) the ryerson audio-visual database of emotional s
 
 include a link to the zenodo page: https://zenodo.org/record/1188976
 
+## Author
 
-## author
+developed by
 
-developed by 
-
-- elsayed elmandoh - nlp engineer - [linkedin](https://www.linkedin.com/in/elsayed-elmandoh)
-- khaled ahmed - data scientist & ml - [linkedin](https://www.linkedin.com/in/khaled-ahmed202/)
-- salma abdelfattah - ai software engineer - [linkedin](https://www.linkedin.com/in/salma-essam-atya/)
+* elsayed elmandoh - nlp/llm engineer - [elsayedelmandoh.github.io](https://elsayedelmandoh.github.io/)
